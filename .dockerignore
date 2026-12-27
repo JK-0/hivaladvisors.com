@@ -1,0 +1,15 @@
+.git
+.gitignore
+.venv
+**/__pycache__
+**/*.pyc
+db.sqlite3
+media
+databaseconnection.txt
+Dockerfile
+.dockerignore
+deploy.sh
+.env
+.env.*
+!.env.example
+env_vars.yaml

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+
+<main class="main">
+
+  <!-- Page Title -->
+  <div class="page-title">
+    <div class="heading">
+      <div class="container">
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-lg-8">
+            <h1>Debt Syndication</h1>
+            <p class="mb-0">
+              Debt Syndication involves arranging funding from multiple lenders to meet large financial requirements of businesses. It helps optimize loan structures, reduce borrowing costs, and manage financial risk effectively.
+            </p>        
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <nav class="breadcrumbs">
+      <div class="container">
+        <ol>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li class="current">Debt Syndication</li>
+        </ol>
+      </div>
+    </nav> -->
+  </div>
+
+  <!-- Service Details Section -->
+  <div>
+    <div class="container">
+      <div class="row justify-content-center">
+        <img src="{% static "assets/img/debt.jpg" %}" alt="">
+      </div>
+    </div>
+  </div>
+  <!-- <section id="service-details" class="service-details section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 text-center">
+          <p>we specialize in providing end-to-end debt syndication services, helping businesses of all sizes access timely and cost-effective financing solutions. Our strong network of 500+ banks in India, XXX+ NBFCs, and XXX+ AIF funds, along with growing associations with debt funds and family offices, enables us to deliver customized funding solutions tailored to your business needs.</p>        
+          
+        </div>
+      </div>
+    </div>
+    
+  </section> -->
+
+</main>
+
+{% endblock %}

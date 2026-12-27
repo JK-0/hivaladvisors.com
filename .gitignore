@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+databaseconnection.txt
+*.pem
+*.key
+*service-account*.json
+env_vars.yaml
+
+# Local data
+db.sqlite3
+media/

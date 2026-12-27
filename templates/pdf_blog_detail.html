@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<main class="main">
+
+    <section class="section py-5">
+        <div class="container">
+
+            <div class="pt-4">
+            </div>
+
+            <!-- Title & Meta -->
+            <header class="mb-4 pt-5 text-center">
+                <h1 class="fw-bold">{{ blog.title }}</h1>
+                <p class="text-muted">
+                    <i class="bi bi-clock me-1"></i> {{ blog.created_at|date:"F d, Y" }}
+                    · <span class="fw-semibold">{{ blog.author|default:"Admin" }}</span>
+                </p>
+            </header>
+
+            <!-- Extracted Text (Optional) -->
+            {% if blog.content %}
+            <div class="blog-content mb-5">
+                {{ blog.content|linebreaks }}
+            </div>
+            {% endif %}
+
+            <!-- PDF.js Viewer -->
+            {% if blog.pdf_file %}
+            <div id="pdf-container" class="my-4" style="width:100%; max-width:900px; margin:auto;"></div>
+            <p class="mt-2 text-center">
+                <small>
+                    If the PDF doesn’t load,
+                    <a href="{{ blog.pdf_file.url }}" target="_blank">click here to download</a>.
+                </small>
+            </p>
+            {% endif %}
+
+            <!-- Back to Blogs -->
+            <div class="text-center mt-5">
+                <a href="{% url 'insights' %}" class="btn btn-outline-primary">
+                    ← Back to Blogs
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+{% if blog.pdf_file %}
+<!-- PDF.js from CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const url = "{{ blog.pdf_file.url }}";   // PDF file from your model
+        const container = document.getElementById("pdf-container");
+
+        // 👇 IMPORTANT: set workerSrc for pdf.js
+        pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.worker.min.js";
+
+        const loadingTask = pdfjsLib.getDocument(url);
+        loadingTask.promise.then(function (pdf) {
+            console.log("PDF loaded with", pdf.numPages, "pages");
+            for (let pageNum = 1;pageNum <= pdf.numPages;pageNum++) {
+                pdf.getPage(pageNum).then(function (page) {
+                    const scale = 1.2;
+                    const viewport = page.getViewport({ scale });
+
+                    const canvas = document.createElement("canvas");
+                    const context = canvas.getContext("2d");
+                    canvas.height = viewport.height;
+                    canvas.width = viewport.width;
+
+                    container.appendChild(canvas);
+
+                    const renderContext = {
+                        canvasContext: context,
+                        viewport: viewport
+                    };
+                    page.render(renderContext);
+                });
+            }
+        }).catch(err => {
+            console.error("Error loading PDF:", err);
+            container.innerHTML = "<p class='text-danger'>Failed to load PDF.</p>";
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

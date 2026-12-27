@@ -1,0 +1,13 @@
+Copyright (c) 2025-2026 HiVal Advisors. All rights reserved.
+
+This repository is published for reference only. No licence is granted to
+copy, modify, distribute or use any part of it, including the code, text,
+images and other content, without prior written permission from HiVal
+Advisors.
+
+Third-party components keep their own licences:
+
+- Design template "Impact" by BootstrapMade (files under templates/ and
+  static_root/assets/): https://bootstrapmade.com/license/
+- Bundled front-end libraries in static_root/assets/vendor/ and the Django
+  admin assets in static_root/admin/: see the licence notices in those files.

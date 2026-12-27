@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+
+<main class="main">
+
+  <!-- Page Title -->
+  <div class="page-title">
+    <div class="heading">
+      <div class="container">
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-lg-8">
+            <h1>Valuation Services</h1>
+            <p class="mb-0">
+              In today’s dynamic business landscape, companies, investors, and boards frequently face transaction scenarios where obtaining an independent and objective valuation is essential for informed decision-making. Accurate and well-supported valuations are critical to fulfilling fiduciary responsibilities and ensuring transparency for all stakeholders involved.
+            </p>        
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <nav class="breadcrumbs">
+      <div class="container">
+        <ol>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li class="current">Valuation Services</li>
+        </ol>
+      </div>
+    </nav> -->
+  </div>
+
+  <!-- Service Details Section -->
+  <div>
+    <div class="container">
+      <div class="row justify-content-center">
+        <img src="{% static "assets/img/valuation.jpg" %}" alt="">
+      </div>
+    </div>
+  </div>
+
+</main>
+
+{% endblock %}

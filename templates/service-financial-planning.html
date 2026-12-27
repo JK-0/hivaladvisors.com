@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% load static %}
+
+<main class="main">
+
+  <!-- Page Title -->
+  <div class="page-title">
+    <div class="heading">
+      <div class="container">
+        <div class="row d-flex justify-content-center text-center">
+          <div class="col-lg-8">
+            <h1>Financial Planning & MIS Support</h1>
+            <p class="mb-0">
+              Financial Planning & MIS Support ensures effective budgeting, forecasting, and strategic decision-making through accurate data analysis. It provides key insights via Management Information Systems to monitor performance and drive business growth.
+            </p>        
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <nav class="breadcrumbs">
+      <div class="container">
+        <ol>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li class="current">Financial Planning & MIS Support</li>
+        </ol>
+      </div>
+    </nav> -->
+  </div>
+
+  <!-- Service Details Section -->
+  <div>
+    <div class="container">
+      <div class="row justify-content-center">
+        <img src="{% static "assets/img/mis.jpg" %}" alt="">
+      </div>
+    </div>
+  </div>
+  <!-- <section id="service-details" class="service-details section">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-10 text-center">
+          <p>we specialize in delivering comprehensive financial planning and MIS (Management Information System) support services to help businesses make informed, data-driven decisions. Our expert team collaborates closely with clients to optimize financial performance, enhance operational efficiency, and drive sustainable growth.</p>        
+          
+        </div>
+      </div>
+    </div>
+    
+  </section> -->
+
+</main>
+
+{% endblock %}
